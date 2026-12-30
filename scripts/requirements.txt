@@ -1,0 +1,4 @@
+# What the scripts need beyond Python itself (3.10 or newer), in the versions they are tested with.
+cryptography==51.0.1
+jsonschema==4.26.0
+referencing==0.37.0

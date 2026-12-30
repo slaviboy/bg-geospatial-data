@@ -1,0 +1,179 @@
+[
+ {
+  "id": "basemap",
+  "type": "basemap",
+  "title": {"bg": "Основна карта", "en": "Base map"},
+  "layers": ["basemap"],
+  "sourceIds": ["osm", "osm-water-polygons", "osm-lakelines", "natural-earth", "openmaptiles"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": {"zoom": {"min": 9, "max": 9}},
+  "bands": [
+   {"name": "overview", "zoom": {"min": 0, "max": 8}, "cells": false, "needs": null},
+   {"name": "low", "zoom": {"min": 9, "max": 12}, "cells": true, "needs": "overview"},
+   {"name": "high", "zoom": {"min": 13, "max": 14}, "cells": true, "needs": "low"}
+  ]
+ },
+ {
+  "id": "terrain",
+  "type": "terrain",
+  "title": {"bg": "Релеф", "en": "Terrain"},
+  "layers": ["elevation"],
+  "sourceIds": ["copernicus-glo30"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": {"zoom": {"min": 9, "max": 9}},
+  "bands": [
+   {"name": null, "zoom": {"min": 9, "max": 12}, "cells": true, "needs": null}
+  ]
+ },
+ {
+  "id": "land-cover",
+  "type": "context",
+  "title": {"bg": "Земно покритие от сателит, 2021\u00a0г.", "en": "Land cover from satellite, 2021"},
+  "layers": ["land-cover"],
+  "sourceIds": ["esa-worldcover-2021"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": {"zoom": {"min": 9, "max": 9}},
+  "bands": [
+   {"name": null, "zoom": {"min": 9, "max": 15}, "cells": true, "needs": null}
+  ]
+ },
+ {
+  "id": "surface-water",
+  "type": "context",
+  "title": {"bg": "Водна повърхност, 1984–2024\u00a0г.", "en": "Surface water, 1984 to 2024"},
+  "layers": ["surface-water"],
+  "sourceIds": ["jrc-global-surface-water"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": {"zoom": {"min": 9, "max": 9}},
+  "bands": [
+   {"name": null, "zoom": {"min": 9, "max": 13}, "cells": true, "needs": null}
+  ]
+ },
+ {
+  "id": "tree-cover-loss",
+  "type": "context",
+  "title": {"bg": "Загуба на дървесна покривка по години, 2001–2025\u00a0г.", "en": "Tree cover loss by year, 2001 to 2025"},
+  "layers": ["tree-cover-loss"],
+  "sourceIds": ["hansen-gfc-2025"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": {"zoom": {"min": 9, "max": 9}},
+  "bands": [
+   {"name": null, "zoom": {"min": 9, "max": 13}, "cells": true, "needs": null}
+  ]
+ },
+ {
+  "id": "soil-ph",
+  "type": "context",
+  "title": {"bg": "Почва: киселинност (pH)", "en": "Soil: acidity (pH)"},
+  "layers": ["soil-ph"],
+  "sourceIds": ["soilgrids-250m"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": null,
+  "bands": [
+   {"name": null, "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "mean"},
+   {"name": "p05", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p05"},
+   {"name": "p95", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p95"}
+  ]
+ },
+ {
+  "id": "soil-clay",
+  "type": "context",
+  "title": {"bg": "Почва: глина", "en": "Soil: clay"},
+  "layers": ["soil-clay"],
+  "sourceIds": ["soilgrids-250m"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": null,
+  "bands": [
+   {"name": null, "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "mean"},
+   {"name": "p05", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p05"},
+   {"name": "p95", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p95"}
+  ]
+ },
+ {
+  "id": "soil-carbon",
+  "type": "context",
+  "title": {"bg": "Почва: органичен въглерод", "en": "Soil: organic carbon"},
+  "layers": ["soil-carbon"],
+  "sourceIds": ["soilgrids-250m"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": null,
+  "bands": [
+   {"name": null, "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "mean"},
+   {"name": "p05", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p05"},
+   {"name": "p95", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p95"}
+  ]
+ },
+ {
+  "id": "soil-stones",
+  "type": "context",
+  "title": {"bg": "Почва: камъни", "en": "Soil: stones"},
+  "layers": ["soil-stones"],
+  "sourceIds": ["soilgrids-250m"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": null,
+  "bands": [
+   {"name": null, "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "mean"},
+   {"name": "p05", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p05"},
+   {"name": "p95", "zoom": {"min": 5, "max": 9}, "cells": false, "needs": null, "statistic": "p95"}
+  ]
+ },
+ {
+  "id": "earthquake-hazard",
+  "type": "context",
+  "title": {"bg": "Земетръсна опасност", "en": "Earthquake hazard"},
+  "layers": ["earthquake-hazard"],
+  "sourceIds": ["eshm20-seismic-hazard"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": null,
+  "bands": [
+   {"name": null, "zoom": {"min": 5, "max": 8}, "cells": false, "needs": null}
+  ]
+ },
+ {
+  "id": "borders",
+  "type": "context",
+  "title": {"bg": "Граници на страната и на областите", "en": "Borders of the country and the districts"},
+  "layers": ["borders"],
+  "sourceIds": ["euroglobalmap"],
+  "format": "gpkg",
+  "compression": "gzip",
+  "coordinateSystem": "EPSG:4258",
+  "cells": null,
+  "bands": []
+ },
+ {
+  "id": "satellite",
+  "type": "imagery",
+  "title": {"bg": "Сателитна снимка, обобщена за 2021\u00a0г.", "en": "Satellite image, composite of 2021"},
+  "layers": ["satellite"],
+  "sourceIds": ["esa-worldcover-s2-2021"],
+  "format": "mbtiles",
+  "compression": "none",
+  "coordinateSystem": "EPSG:3857",
+  "cells": {"zoom": {"min": 9, "max": 9}},
+  "bands": [
+   {"name": "low", "zoom": {"min": 9, "max": 12}, "cells": true, "needs": null},
+   {"name": "high", "zoom": {"min": 13, "max": 14}, "cells": true, "needs": "low"}
+  ]
+ }
+]

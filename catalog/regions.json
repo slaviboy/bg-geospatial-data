@@ -1,0 +1,11 @@
+{
+ "country": "BG",
+ "grid": {
+  "scheme": "web-mercator-xyz",
+  "coordinateSystem": "EPSG:3857",
+  "cell": "A cell is a tile of the pyramid of web maps: zoom z, column x counted from the west, row y counted from the north. Cell (z, x, y) has four children at zoom z + 1, so any place has exactly one cell at every zoom.",
+  "name": "z{z}-{x}-{y}",
+  "releaseZoom": 8
+ },
+ "coverage": "Which cells hold data is said by each release's manifest, not here: every package names its cell and the extent of what it holds."
+}

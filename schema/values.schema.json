@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bg-geospatial-data:schema:1:values",
+  "title": "What the values of a grid mean",
+  "description": "The entry `values` of the metadata of a tile package whose tiles are grids of values. The value of a pixel is the number of its colour in the tile's palette: 0 is nothing known, and from 1 on a value is a class of a table or a step of a scale. Readers must ignore properties they do not know.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "nothing", "smallerZooms"],
+  "properties": {
+    "kind": {"description": "Whether a value is a class or a step of a scale.", "enum": ["classes", "numbers"]},
+    "nothing": {"description": "The value that says that nothing is known of a place. A place without a tile says the same.", "const": 0},
+    "smallerZooms": {
+      "description": "What a pixel above the deepest zoom says of the pixels of the deepest zoom that lie under it: the class most of them have, or the mean of their numbers. Where more than half of them know nothing, neither does it.",
+      "enum": ["most-frequent", "mean"]
+    },
+    "classes": {
+      "description": "The classes, in the order of their values: the first is value 1.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 255,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "code", "name", "colour"],
+        "properties": {
+          "value": {"type": "integer", "minimum": 1, "maximum": 255},
+          "code": {"description": "What the source itself calls the class in its files.", "type": "string", "minLength": 1},
+          "name": {"$ref": "#/$defs/text"},
+          "colour": {"$ref": "#/$defs/colour"}
+        }
+      }
+    },
+    "translation": {
+      "description": "Whose the Bulgarian names of the classes are: an official translation, and where it stands, or a translation made for these packages.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["official", "by"],
+      "properties": {
+        "official": {"type": "boolean"},
+        "by": {"type": "string", "minLength": 1},
+        "except": {
+          "description": "The codes of the classes that the official translation does not name. Their names were translated for these packages.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "quantity": {"description": "What the numbers are numbers of.", "$ref": "#/$defs/text"},
+    "unit": {"description": "The unit of the numbers, or null for a number that has none.", "type": ["string", "null"], "minLength": 1},
+    "statistic": {
+      "description": "Where the source says how uncertain it is, which of its figures these are: its estimate, or the end of the range in which the true value lies in nine cases of ten, the lower (the 5th percentile) or the upper (the 95th).",
+      "enum": ["mean", "p05", "p95"]
+    },
+    "first": {"description": "The number that value 1 stands for.", "type": "number"},
+    "step": {"description": "How much more each further value stands for: value v is the number first + (v - 1) * step.", "type": "number", "exclusiveMinimum": 0},
+    "colours": {"description": "The colour of each value from 1 on. There are as many values as colours.", "type": "array", "minItems": 2, "maxItems": 255, "items": {"$ref": "#/$defs/colour"}}
+  },
+  "oneOf": [
+    {
+      "properties": {"kind": {"const": "classes"}, "smallerZooms": {"const": "most-frequent"}},
+      "required": ["classes", "translation"],
+      "not": {"anyOf": [{"required": ["quantity"]}, {"required": ["unit"]}, {"required": ["statistic"]}, {"required": ["first"]}, {"required": ["step"]}, {"required": ["colours"]}]}
+    },
+    {
+      "properties": {"kind": {"const": "numbers"}, "smallerZooms": {"const": "mean"}},
+      "required": ["quantity", "unit", "first", "step", "colours"],
+      "not": {"anyOf": [{"required": ["classes"]}, {"required": ["translation"]}]}
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bg", "en"],
+      "properties": {"bg": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}
+    },
+    "colour": {
+      "description": "Red, green and blue as two hexadecimal digits each. One value of a grid may have the colour #ffffff01, white of an opacity that no eye sees: it is the finding that there is nothing (no loss, never water), which a map should not paint and a reader must still be able to tell from not knowing.",
+      "type": "string",
+      "pattern": "^#([0-9a-f]{6}|ffffff01)$"
+    }
+  }
+}

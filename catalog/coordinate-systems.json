@@ -1,0 +1,5 @@
+[
+ {"code": "EPSG:4326", "name": "WGS 84", "use": "every bounds in this document: west, south, east, north in degrees"},
+ {"code": "EPSG:3857", "name": "WGS 84 / Pseudo-Mercator", "use": "tiles, and the grid of cells that packages are cut on"},
+ {"code": "EPSG:4258", "name": "ETRS89", "use": "the geometry of the packages of borders, as the source publishes it: longitude and latitude in degrees"}
+]

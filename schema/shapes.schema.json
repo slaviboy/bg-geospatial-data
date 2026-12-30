@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bg-geospatial-data:schema:1:shapes",
+  "title": "What the tables of a package of shapes hold",
+  "description": "The entry `shapes` of the table `package_info` of a GeoPackage of context data: its tables of shapes, the attributes that were taken along, and what their values stand for. Tables have names of these packages' own, attributes the names that the source gives them. Readers must ignore properties they do not know.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tables", "classLists"],
+  "properties": {
+    "tables": {
+      "description": "Every table of shapes in the file, in the order in which they are drawn: the first lies under the others.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "title", "shapes", "colouredBy", "attributes"],
+        "properties": {
+          "name": {"description": "The table. Its shapes are in the column `geom`, their numbers in `fid`.", "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$"},
+          "title": {"$ref": "urn:bg-geospatial-data:schema:1:values#/$defs/text"},
+          "shapes": {"description": "What the shapes are: areas (MULTIPOLYGON) or lines (MULTILINESTRING).", "enum": ["areas", "lines"]},
+          "colouredBy": {
+            "description": "The attribute whose class gives a shape its colour, or null where neither the source nor these packages have colours for the shapes.",
+            "oneOf": [{"type": "null"}, {"$ref": "#/$defs/attributeName"}]
+          },
+          "attributes": {
+            "description": "The attributes, in the order of the table's columns after `fid` and `geom`. An attribute without a value is one of which the source says nothing for that shape.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "title", "type"],
+              "properties": {
+                "name": {"$ref": "#/$defs/attributeName"},
+                "title": {"$ref": "urn:bg-geospatial-data:schema:1:values#/$defs/text"},
+                "type": {"description": "How the column keeps it: TEXT, INTEGER or REAL.", "enum": ["text", "whole", "real"]},
+                "unit": {"description": "The unit of a number.", "type": "string", "minLength": 1},
+                "nothing": {"description": "The number that the source writes where it does not know the attribute.", "type": "number"},
+                "classList": {"description": "The list of classes that has a name for each value of the attribute. Values of an attribute without one are names or numbers and speak for themselves.", "$ref": "#/$defs/listName"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "classLists": {
+      "description": "The lists of classes, by a name that attributes refer to: several attributes can have their values from one list.",
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/listName"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["translation", "classes"],
+        "properties": {
+          "translation": {"$ref": "urn:bg-geospatial-data:schema:1:values#/properties/translation"},
+          "classes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "name"],
+              "properties": {
+                "code": {"description": "The value as the source has it, and as the column does; a number written as text.", "type": "string", "minLength": 1},
+                "name": {"$ref": "urn:bg-geospatial-data:schema:1:values#/$defs/text"},
+                "colour": {"description": "Red, green and blue as two hexadecimal digits each.", "type": "string", "pattern": "^#[0-9a-f]{6}$"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "attributeName": {"description": "The name the source gives the attribute, and of the column that keeps it.", "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,62}$"},
+    "listName": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,39}$"}
+  }
+}

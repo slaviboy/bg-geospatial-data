@@ -1,0 +1,14 @@
+[
+ {"id": "basemap", "type": "basemap", "title": {"bg": "Основна карта", "en": "Base map"}},
+ {"id": "elevation", "type": "terrain", "title": {"bg": "Релеф", "en": "Terrain"}},
+ {"id": "land-cover", "type": "context", "title": {"bg": "Земно покритие от сателит, 2021\u00a0г.", "en": "Land cover from satellite, 2021"}},
+ {"id": "surface-water", "type": "context", "title": {"bg": "Водна повърхност, 1984–2024\u00a0г.", "en": "Surface water, 1984 to 2024"}},
+ {"id": "tree-cover-loss", "type": "context", "title": {"bg": "Загуба на дървесна покривка по години, 2001–2025\u00a0г.", "en": "Tree cover loss by year, 2001 to 2025"}},
+ {"id": "soil-ph", "type": "context", "title": {"bg": "Почва: киселинност (pH)", "en": "Soil: acidity (pH)"}},
+ {"id": "soil-clay", "type": "context", "title": {"bg": "Почва: глина", "en": "Soil: clay"}},
+ {"id": "soil-carbon", "type": "context", "title": {"bg": "Почва: органичен въглерод", "en": "Soil: organic carbon"}},
+ {"id": "soil-stones", "type": "context", "title": {"bg": "Почва: камъни", "en": "Soil: stones"}},
+ {"id": "earthquake-hazard", "type": "context", "title": {"bg": "Земетръсна опасност", "en": "Earthquake hazard"}},
+ {"id": "borders", "type": "context", "title": {"bg": "Граници на страната и на областите", "en": "Borders of the country and the districts"}},
+ {"id": "satellite", "type": "imagery", "title": {"bg": "Сателитна снимка, обобщена за 2021\u00a0г.", "en": "Satellite image, composite of 2021"}}
+]

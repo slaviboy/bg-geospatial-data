@@ -1,0 +1,17 @@
+# Packages are assets of releases and never part of the history. Whatever is downloaded to be checked is
+# kept out of it as well.
+*.gpkg
+*.gpkg.gz
+*.mbtiles
+*.pmtiles
+*.zip
+*.tif
+*.osm.pbf
+/downloads/
+
+# Keys that sign are never here. The public half may be.
+*.pem
+*.key
+
+__pycache__/
+.venv/

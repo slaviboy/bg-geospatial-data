@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bg-geospatial-data:schema:1:manifest",
+  "title": "Manifest of a dataset release",
+  "description": "Everything a reader needs to know before it downloads anything: which packages exist, where they are, how large, from which sources and under which terms. Readers must ignore properties they do not know.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "datasetVersion", "generatedAt", "country", "distribution", "grid", "coordinateSystems",
+    "sources", "layers", "packages", "settlements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "Changes only when a reader of the previous version could misread the document. Additions do not change it.",
+      "const": 1
+    },
+    "datasetVersion": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/datasetVersion"},
+    "generatedAt": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/timestamp"},
+    "country": {"const": "BG"},
+    "distribution": {
+      "description": "\"public\": published, and every source is cleared for redistribution. \"local\": not published.",
+      "enum": ["local", "public"]
+    },
+    "grid": {
+      "description": "How cells are numbered: the tile pyramid of web maps, x from the west, y from the north.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scheme"],
+      "properties": {"scheme": {"const": "web-mercator-xyz"}}
+    },
+    "coordinateSystems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "name", "use"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^EPSG:[0-9]{4,6}$"},
+          "name": {"type": "string", "minLength": 1},
+          "use": {"description": "What the release uses the system for.", "type": "string", "minLength": 1}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "layers": {
+      "description": "The layers a user can choose between, in the order they are offered.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "title"],
+        "properties": {
+          "id": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/identifier"},
+          "type": {"enum": ["cadastre", "basemap", "terrain", "imagery", "context"]},
+          "title": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["bg", "en"],
+            "properties": {"bg": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}
+          }
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": {"$ref": "urn:bg-geospatial-data:schema:1:package"}
+    },
+    "settlements": {
+      "description": "An index by the codes of settlements, for data that goes by them. Empty in a release that has no such data.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ekatte", "name", "municipality", "district", "bounds", "packages"],
+        "properties": {
+          "ekatte": {"type": "string", "pattern": "^[0-9]{5}$"},
+          "name": {"type": "string", "minLength": 1},
+          "municipality": {"type": "string", "minLength": 1},
+          "district": {"type": "string", "minLength": 1},
+          "bounds": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/bounds"},
+          "packages": {
+            "description": "Ids of every package that holds a record of this settlement.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/identifier"}
+          },
+          "regions": {
+            "description": "For each of `packages`, in the same order, which of the settlement's numbered regions its records are of, as numbers and ranges in ascending order, such as `1-12,45`. Empty where a package has none of them.",
+            "type": "array",
+            "items": {"type": "string", "pattern": "^([0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*)?$"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "description": "One source of data with its own terms. No licence covers more than one entry.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "publisher", "url", "licence", "attribution", "attributionRequired", "redistribution",
+        "commercialUse", "shareAlike", "publishedAt", "updatedAt", "retrievedAt"
+      ],
+      "properties": {
+        "id": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/identifier"},
+        "name": {"type": "string", "minLength": 1},
+        "publisher": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https://"},
+        "licence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "url"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "url": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^https://"}]}
+          }
+        },
+        "attribution": {"type": "string", "minLength": 1},
+        "shortAttribution": {
+          "description": "Where the credit is too long for the corner of a map: the words of it that stand there. The whole of it is then to be one touch away.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "attributionRequired": {"type": "boolean"},
+        "redistribution": {"enum": ["verified", "unverified", "prohibited"]},
+        "commercialUse": {"enum": ["verified", "unverified", "prohibited"]},
+        "shareAlike": {"type": "boolean"},
+        "publishedAt": {"oneOf": [{"type": "null"}, {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/timestamp"}]},
+        "updatedAt": {"oneOf": [{"type": "null"}, {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/timestamp"}]},
+        "retrievedAt": {"oneOf": [{"type": "null"}, {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/timestamp"}]},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

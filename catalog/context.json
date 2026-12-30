@@ -1,0 +1,294 @@
+[
+ {
+  "layer": "land-cover",
+  "date": "2021",
+  "resolution": {"metres": 10},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите, без да се смесват съседни пиксели: в най-едрия мащаб всеки пиксел има класа, който източникът има в средата му, а в по-дребните – най-честия клас под него. Разделено на клетки.",
+   "en": "Drawn anew in the projection of web maps without mixing neighbouring pixels: at the deepest zoom each pixel has the class that the source has at its middle, at smaller zooms the most frequent class under it. Cut into cells."
+  },
+  "caution": {
+   "bg": "Какво покрива земята според компютърна обработка на сателитни снимки от 2021\u00a0г., в квадрати със страна 10 метра. По сметката на създателите ѝ картата е вярна в около три от четири места (76,7%). Не е измерване на имот и не показва предназначението му или начина на трайното му ползване.",
+   "en": "What covers the ground as a computer read it from satellite images of 2021, in squares of 10 metres. By its makers' own count the map is right in about three places of four (76.7%). It is no survey of a parcel and does not show the use a parcel has by law."
+  },
+  "values": {
+   "kind": "classes",
+   "nothing": 0,
+   "smallerZooms": "most-frequent",
+   "translation": {"official": false, "by": "translated for these packages; the project publishes the names of the classes in English"},
+   "classes": [
+    {"value": 1, "code": "10", "name": {"bg": "Дървесна покривка", "en": "Tree cover"}, "colour": "#006400"},
+    {"value": 2, "code": "20", "name": {"bg": "Храсти", "en": "Shrubland"}, "colour": "#ffbb22"},
+    {"value": 3, "code": "30", "name": {"bg": "Тревна растителност", "en": "Grassland"}, "colour": "#ffff4c"},
+    {"value": 4, "code": "40", "name": {"bg": "Обработваема земя с култури", "en": "Cropland"}, "colour": "#f096ff"},
+    {"value": 5, "code": "50", "name": {"bg": "Застроена земя", "en": "Built-up"}, "colour": "#fa0000"},
+    {"value": 6, "code": "60", "name": {"bg": "Гола земя или рядка растителност", "en": "Bare / sparse vegetation"}, "colour": "#b4b4b4"},
+    {"value": 7, "code": "70", "name": {"bg": "Сняг и лед", "en": "Snow and ice"}, "colour": "#f0f0f0"},
+    {"value": 8, "code": "80", "name": {"bg": "Постоянни водни площи", "en": "Permanent water bodies"}, "colour": "#0064c8"},
+    {"value": 9, "code": "90", "name": {"bg": "Влажни зони с тревиста растителност", "en": "Herbaceous wetland"}, "colour": "#0096a0"},
+    {"value": 10, "code": "95", "name": {"bg": "Мангрови гори", "en": "Mangroves"}, "colour": "#00cf75"},
+    {"value": 11, "code": "100", "name": {"bg": "Мъхове и лишеи", "en": "Moss and lichen"}, "colour": "#fae6a0"}
+   ]
+  }
+ },
+ {
+  "layer": "surface-water",
+  "date": "1984/2024",
+  "resolution": {"metres": 30},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите: в най-едрия мащаб всеки пиксел има числото, което източникът има в средата му, а в по-дребните – средното на известните числа под него. Разделено на клетки.",
+   "en": "Drawn anew in the projection of web maps: at the deepest zoom each pixel has the number that the source has at its middle, at smaller zooms the mean of the known numbers under it. Cut into cells."
+  },
+  "caution": {
+   "bg": "Колко често сателитите са виждали вода на това място от 1984 до 2024\u00a0г., в квадрати със страна около 30 метра. Потоци, тесни реки и малки водоеми не се виждат. Не показва границата на воден обект, нито докъде стига водата при наводнение.",
+   "en": "How often satellites saw water in this place from 1984 to 2024, in squares of about 30 metres. Brooks, narrow rivers and small ponds are not seen. It does not show the boundary of a water body, nor how far water reaches in a flood."
+  },
+  "values": {
+   "kind": "numbers",
+   "nothing": 0,
+   "smallerZooms": "mean",
+   "quantity": {"bg": "Дял от времето, през което мястото е под вода", "en": "Share of the time in which the place is under water"},
+   "unit": "%",
+   "first": 0,
+   "step": 1,
+   "ramp": [[0, "#ffffff01"], [1, "#d6ecff"], [50, "#4f9fd8"], [100, "#08306b"]]
+  }
+ },
+ {
+  "layer": "tree-cover-loss",
+  "date": "2001/2025",
+  "resolution": {"metres": 30},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите, без да се смесват съседни пиксели: в най-едрия мащаб всеки пиксел има годината, която източникът има в средата му, а в по-дребните – най-честото под него, така че малките загуби там не се виждат. Разделено на клетки.",
+   "en": "Drawn anew in the projection of web maps without mixing neighbouring pixels: at the deepest zoom each pixel has the year that the source has at its middle, at smaller zooms the most frequent finding under it, so that small losses cannot be seen there. Cut into cells."
+  },
+  "caution": {
+   "bg": "През коя година сателитите са установили, че дърветата в квадрат със страна около 30 метра ги няма. Причината може да е сеч, пожар, буря или болест: картата не казва коя и не говори за нарушение. Годините преди 2011\u00a0г. са обработени по друг начин и не бива да се сравняват с по-новите, а площ не бива да се смята по картата.",
+   "en": "In which year satellites found the trees gone from a square of about 30 metres. The cause may be felling, fire, storm or disease: the map does not say which, and does not speak of any offence. The years before 2011 were worked out in another way and must not be compared with later ones, and no area should be reckoned from the map."
+  },
+  "values": {
+   "kind": "classes",
+   "nothing": 0,
+   "smallerZooms": "most-frequent",
+   "translation": {"official": false, "by": "worded for these packages; the source has the number of the year"},
+   "classes": [
+    {"value": 1, "code": "0", "name": {"bg": "Няма установена загуба от 2001 до 2025\u00a0г.", "en": "No loss found from 2001 to 2025"}, "colour": "#ffffff01"},
+    {"value": 2, "code": "1", "name": {"bg": "Загуба през 2001\u00a0г.", "en": "Loss in 2001"}, "colour": "#fff3a0"},
+    {"value": 3, "code": "2", "name": {"bg": "Загуба през 2002\u00a0г.", "en": "Loss in 2002"}, "colour": "#ffeb8c"},
+    {"value": 4, "code": "3", "name": {"bg": "Загуба през 2003\u00a0г.", "en": "Loss in 2003"}, "colour": "#ffe278"},
+    {"value": 5, "code": "4", "name": {"bg": "Загуба през 2004\u00a0г.", "en": "Loss in 2004"}, "colour": "#ffda64"},
+    {"value": 6, "code": "5", "name": {"bg": "Загуба през 2005\u00a0г.", "en": "Loss in 2005"}, "colour": "#ffd250"},
+    {"value": 7, "code": "6", "name": {"bg": "Загуба през 2006\u00a0г.", "en": "Loss in 2006"}, "colour": "#ffc93c"},
+    {"value": 8, "code": "7", "name": {"bg": "Загуба през 2007\u00a0г.", "en": "Loss in 2007"}, "colour": "#ffc128"},
+    {"value": 9, "code": "8", "name": {"bg": "Загуба през 2008\u00a0г.", "en": "Loss in 2008"}, "colour": "#ffb814"},
+    {"value": 10, "code": "9", "name": {"bg": "Загуба през 2009\u00a0г.", "en": "Loss in 2009"}, "colour": "#ffb000"},
+    {"value": 11, "code": "10", "name": {"bg": "Загуба през 2010\u00a0г.", "en": "Loss in 2010"}, "colour": "#fda404"},
+    {"value": 12, "code": "11", "name": {"bg": "Загуба през 2011\u00a0г.", "en": "Loss in 2011"}, "colour": "#fb9808"},
+    {"value": 13, "code": "12", "name": {"bg": "Загуба през 2012\u00a0г.", "en": "Loss in 2012"}, "colour": "#f98c0b"},
+    {"value": 14, "code": "13", "name": {"bg": "Загуба през 2013\u00a0г.", "en": "Loss in 2013"}, "colour": "#f8800f"},
+    {"value": 15, "code": "14", "name": {"bg": "Загуба през 2014\u00a0г.", "en": "Loss in 2014"}, "colour": "#f67413"},
+    {"value": 16, "code": "15", "name": {"bg": "Загуба през 2015\u00a0г.", "en": "Loss in 2015"}, "colour": "#f46816"},
+    {"value": 17, "code": "16", "name": {"bg": "Загуба през 2016\u00a0г.", "en": "Loss in 2016"}, "colour": "#f25c1a"},
+    {"value": 18, "code": "17", "name": {"bg": "Загуба през 2017\u00a0г.", "en": "Loss in 2017"}, "colour": "#f0501e"},
+    {"value": 19, "code": "18", "name": {"bg": "Загуба през 2018\u00a0г.", "en": "Loss in 2018"}, "colour": "#e54622"},
+    {"value": 20, "code": "19", "name": {"bg": "Загуба през 2019\u00a0г.", "en": "Loss in 2019"}, "colour": "#da3c26"},
+    {"value": 21, "code": "20", "name": {"bg": "Загуба през 2020\u00a0г.", "en": "Loss in 2020"}, "colour": "#d0322b"},
+    {"value": 22, "code": "21", "name": {"bg": "Загуба през 2021\u00a0г.", "en": "Loss in 2021"}, "colour": "#c5282f"},
+    {"value": 23, "code": "22", "name": {"bg": "Загуба през 2022\u00a0г.", "en": "Loss in 2022"}, "colour": "#ba1e33"},
+    {"value": 24, "code": "23", "name": {"bg": "Загуба през 2023\u00a0г.", "en": "Loss in 2023"}, "colour": "#b01438"},
+    {"value": 25, "code": "24", "name": {"bg": "Загуба през 2024\u00a0г.", "en": "Loss in 2024"}, "colour": "#a50a3c"},
+    {"value": 26, "code": "25", "name": {"bg": "Загуба през 2025\u00a0г.", "en": "Loss in 2025"}, "colour": "#9a0040"}
+   ]
+  }
+ },
+ {
+  "layer": "soil-ph",
+  "date": "2020",
+  "resolution": {"metres": 250},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите: в най-едрия мащаб всеки пиксел има числото, което източникът има в средата му, а в по-дребните – средното на известните числа под него. Изрязано по правоъгълник около страната.",
+   "en": "Drawn anew in the projection of web maps: at the deepest zoom each pixel has the number that the source has at its middle, at smaller zooms the mean of the known numbers under it. Cut to a rectangle around the country."
+  },
+  "caution": {
+   "bg": "Какво очаква компютърен модел от 2020\u00a0г. за киселинността на почвата между 5 и 15 сантиметра под повърхността, в квадрати със страна 250 метра. Картите са три: очакваната стойност и двете граници, между които според модела истинската лежи в девет от десет случая. Не е проба от почвата на имот и не я замества.",
+   "en": "What a computer model of 2020 expects of the acidity of the soil between 5 and 15 centimetres below the surface, in squares of 250 metres. There are three maps: the value it expects, and the two ends of the range in which it puts the true value in nine cases of ten. It is no sample of a parcel's soil and does not stand in for one."
+  },
+  "values": {
+   "kind": "numbers",
+   "nothing": 0,
+   "smallerZooms": "mean",
+   "quantity": {"bg": "Киселинност на почвата, pH във вода", "en": "Acidity of the soil, pH in water"},
+   "unit": null,
+   "first": 3.5,
+   "step": 0.1,
+   "ramp": [[3.5, "#b2182b"], [5.5, "#f4a582"], [7, "#d9f0a3"], [8, "#67a9cf"], [9.5, "#3f3f8f"]]
+  }
+ },
+ {
+  "layer": "soil-clay",
+  "date": "2020",
+  "resolution": {"metres": 250},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите: в най-едрия мащаб всеки пиксел има числото, което източникът има в средата му, а в по-дребните – средното на известните числа под него. Числата са закръглени до 1%. Изрязано по правоъгълник около страната.",
+   "en": "Drawn anew in the projection of web maps: at the deepest zoom each pixel has the number that the source has at its middle, at smaller zooms the mean of the known numbers under it. The numbers are rounded to 1%. Cut to a rectangle around the country."
+  },
+  "caution": {
+   "bg": "Какво очаква компютърен модел от 2020\u00a0г. за глината в почвата между 5 и 15 сантиметра под повърхността, в квадрати със страна 250 метра. Картите са три: очакваната стойност и двете граници, между които според модела истинската лежи в девет от десет случая. Не е проба от почвата на имот и не я замества.",
+   "en": "What a computer model of 2020 expects of the clay in the soil between 5 and 15 centimetres below the surface, in squares of 250 metres. There are three maps: the value it expects, and the two ends of the range in which it puts the true value in nine cases of ten. It is no sample of a parcel's soil and does not stand in for one."
+  },
+  "values": {
+   "kind": "numbers",
+   "nothing": 0,
+   "smallerZooms": "mean",
+   "quantity": {"bg": "Глина (частици под 0,002\u00a0мм), дял от масата на почвата без камъните", "en": "Clay (particles under 0.002\u00a0mm), share of the mass of the soil without its stones"},
+   "unit": "%",
+   "first": 0,
+   "step": 1,
+   "ramp": [[0, "#fff5e1"], [30, "#e8a560"], [60, "#a4502a"], [100, "#4a1410"]]
+  }
+ },
+ {
+  "layer": "soil-carbon",
+  "date": "2020",
+  "resolution": {"metres": 250},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите: в най-едрия мащаб всеки пиксел има числото, което източникът има в средата му, а в по-дребните – средното на известните числа под него. Числата са закръглени до 2\u00a0g/kg. Изрязано по правоъгълник около страната.",
+   "en": "Drawn anew in the projection of web maps: at the deepest zoom each pixel has the number that the source has at its middle, at smaller zooms the mean of the known numbers under it. The numbers are rounded to 2\u00a0g/kg. Cut to a rectangle around the country."
+  },
+  "caution": {
+   "bg": "Какво очаква компютърен модел от 2020\u00a0г. за органичния въглерод в почвата между 5 и 15 сантиметра под повърхността, в квадрати със страна 250 метра. Картите са три: очакваната стойност и двете граници, между които според модела истинската лежи в девет от десет случая. Не е проба от почвата на имот и не я замества.",
+   "en": "What a computer model of 2020 expects of the organic carbon in the soil between 5 and 15 centimetres below the surface, in squares of 250 metres. There are three maps: the value it expects, and the two ends of the range in which it puts the true value in nine cases of ten. It is no sample of a parcel's soil and does not stand in for one."
+  },
+  "values": {
+   "kind": "numbers",
+   "nothing": 0,
+   "smallerZooms": "mean",
+   "quantity": {"bg": "Органичен въглерод в почвата без камъните", "en": "Organic carbon in the soil without its stones"},
+   "unit": "g/kg",
+   "first": 0,
+   "step": 2,
+   "ramp": [[0, "#fffbe6"], [20, "#d9b777"], [60, "#8a5a2b"], [160, "#4a2c12"], [480, "#3a00b8"]]
+  }
+ },
+ {
+  "layer": "soil-stones",
+  "date": "2020",
+  "resolution": {"metres": 250},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите: в най-едрия мащаб всеки пиксел има числото, което източникът има в средата му, а в по-дребните – средното на известните числа под него. Числата са закръглени до 1%. Изрязано по правоъгълник около страната.",
+   "en": "Drawn anew in the projection of web maps: at the deepest zoom each pixel has the number that the source has at its middle, at smaller zooms the mean of the known numbers under it. The numbers are rounded to 1%. Cut to a rectangle around the country."
+  },
+  "caution": {
+   "bg": "Какво очаква компютърен модел от 2020\u00a0г. за камъните в почвата между 5 и 15 сантиметра под повърхността, в квадрати със страна 250 метра. Картите са три: очакваната стойност и двете граници, между които според модела истинската лежи в девет от десет случая. Не е проба от почвата на имот и не я замества.",
+   "en": "What a computer model of 2020 expects of the stones in the soil between 5 and 15 centimetres below the surface, in squares of 250 metres. There are three maps: the value it expects, and the two ends of the range in which it puts the true value in nine cases of ten. It is no sample of a parcel's soil and does not stand in for one."
+  },
+  "values": {
+   "kind": "numbers",
+   "nothing": 0,
+   "smallerZooms": "mean",
+   "quantity": {"bg": "Камъни и чакъл (над 2\u00a0мм), дял от обема на почвата", "en": "Stones and gravel (over 2\u00a0mm), share of the volume of the soil"},
+   "unit": "%",
+   "first": 0,
+   "step": 1,
+   "ramp": [[0, "#f3f1ec"], [30, "#b7a992"], [100, "#3b332b"]]
+  }
+ },
+ {
+  "layer": "earthquake-hazard",
+  "date": "2020",
+  "resolution": {"metres": 11000},
+  "changes": {
+   "bg": "Преначертано в проекцията на уеб картите: в най-едрия мащаб всеки пиксел има числото, което източникът има в средата му, а в по-дребните – средното на известните числа под него. Числата са закръглени до 0,002\u00a0g. Изрязано по правоъгълник около страната.",
+   "en": "Drawn anew in the projection of web maps: at the deepest zoom each pixel has the number that the source has at its middle, at smaller zooms the mean of the known numbers under it. The numbers are rounded to 0.002\u00a0g. Cut to a rectangle around the country."
+  },
+  "caution": {
+   "bg": "Колко силно може да се разтресе земята според европейски модел от 2020\u00a0г.: ускорението, което се надхвърля с вероятност 10% за 50 години. Важи за скала и е пресметнато за точки през около 10 километра; върху мека почва трусът е по-силен. Не е сеизмичното райониране, по което се проектират сградите в България.",
+   "en": "How strongly the ground may shake by a European model of 2020: the acceleration that is exceeded with a chance of 10% in 50 years. It is for rock and was worked out for points about 10 kilometres apart; on soft ground the shaking is stronger. It is not the seismic zoning that buildings in Bulgaria are designed by."
+  },
+  "values": {
+   "kind": "numbers",
+   "nothing": 0,
+   "smallerZooms": "mean",
+   "quantity": {"bg": "Ускорение на земята, което се надхвърля с вероятност 10% за 50 години", "en": "Ground acceleration exceeded with a chance of 10% in 50 years"},
+   "unit": "g",
+   "first": 0,
+   "step": 0.002,
+   "ramp": [[0, "#f7fcf0"], [0.1, "#ffe48a"], [0.2, "#f0602e"], [0.3, "#6a0050"]]
+  }
+ },
+ {
+  "layer": "borders",
+  "date": "2021",
+  "resolution": {"scale": 1000000},
+  "changes": {
+   "bg": "От картата на цяла Европа са взети областите на България, крайбрежните ѝ води и линиите на границите ѝ, без промяна и в координатната система на източника. Имената на областите са добавени към площите от друга таблица на източника. Пропуснати са белезите, които са еднакви за цялата страна, и размерите.",
+   "en": "The districts of Bulgaria, its coastal water and the lines of its borders were taken out of the map of all Europe, unchanged and in the source's own coordinate system. The names of the districts were put beside their areas from another table of the source. Left out are the attributes that are the same for all of the country, and sizes."
+  },
+  "caution": {
+   "bg": "Граници от обзорна карта в мащаб 1:1\u00a0000\u00a0000, опростени: една линия може да е на километър от мястото си на терена, а понякога и на повече. Служат за ориентиране в страната. Според самия източник линиите не означават официално признаване на границите. Не показват къде минава граница на имот, землище или община.",
+   "en": "Borders from an overview map at 1:1,000,000, simplified: a line can be a kilometre from its place on the ground, and at times more. They serve to find one's way in the country. By the source's own words its lines do not imply an official endorsement of the borders. They do not show where the border of a parcel, of the land of a settlement or of a municipality runs."
+  },
+  "shapes": {
+   "tables": [
+    {
+     "name": "districts",
+     "title": {"bg": "Области и крайбрежни води", "en": "Districts and coastal water"},
+     "shapes": "areas",
+     "colouredBy": null,
+     "attributes": [
+      {"name": "NAMN", "title": {"bg": "Име", "en": "Name"}, "type": "text"},
+      {"name": "NAMA", "title": {"bg": "Име с латински букви", "en": "Name in Latin letters"}, "type": "text"},
+      {"name": "TAA", "title": {"bg": "Вид на площта", "en": "Kind of area"}, "type": "whole", "classList": "areas"},
+      {"name": "SHN1", "title": {"bg": "Код на областта", "en": "Code of the district"}, "type": "text"},
+      {"name": "inspireId", "title": {"bg": "Означение в източника", "en": "Identifier in the source"}, "type": "text"}
+     ]
+    },
+    {
+     "name": "borders",
+     "title": {"bg": "Граници", "en": "Borders"},
+     "shapes": "lines",
+     "colouredBy": null,
+     "attributes": [
+      {"name": "USE", "title": {"bg": "Каква е границата", "en": "What the border divides"}, "type": "whole", "classList": "levels"},
+      {"name": "ICC", "title": {"bg": "Държави от двете страни", "en": "Countries on both sides"}, "type": "text"},
+      {"name": "inspireId", "title": {"bg": "Означение в източника", "en": "Identifier in the source"}, "type": "text"}
+     ]
+    }
+   ],
+   "classLists": {
+    "areas": {
+     "translation": {"official": false, "by": "translated for these packages; the English names are those of the product's specification"},
+     "classes": [
+      {"code": "0", "name": {"bg": "Неизвестно", "en": "Unknown"}},
+      {"code": "2", "name": {"bg": "Основна територия", "en": "Main area"}},
+      {"code": "3", "name": {"bg": "Отделена част", "en": "Branch area"}},
+      {"code": "4", "name": {"bg": "Особена територия", "en": "Special area"}},
+      {"code": "5", "name": {"bg": "Крайбрежни води", "en": "Coastal water"}},
+      {"code": "7", "name": {"bg": "Вътрешни води", "en": "Inland water"}},
+      {"code": "8", "name": {"bg": "Спорна територия", "en": "In dispute area"}}
+     ]
+    },
+    "levels": {
+     "translation": {"official": false, "by": "translated for these packages; the English names are those of the product's specification"},
+     "classes": [
+      {"code": "1", "name": {"bg": "Първо ниво: граница на държавата", "en": "Primary/1st order national level: border of the country"}},
+      {"code": "2", "name": {"bg": "Второ ниво: граница на област", "en": "Secondary/2nd order national level: border of a district"}}
+     ]
+    }
+   }
+  }
+ },
+ {
+  "layer": "satellite",
+  "date": "2021",
+  "resolution": {"metres": 10},
+  "changes": {
+   "bg": "Взети са червеният, зеленият и синият канал и са преначертани в проекцията на уеб картите: в най-едрия мащаб всеки пиксел е изчислен между четирите пиксела на източника около средата му, а в по-дребните има средното от светлината под него. Яркостта е една за цялата страна: земя, която отразява четвърт от светлината или повече, е бяла. Записано като WebP с малка загуба. Разделено на клетки.",
+   "en": "The bands of red, green and blue were taken and drawn anew in the projection of web maps: at the deepest zoom a pixel is worked out between the four of the source around its middle, at smaller zooms it has the mean of the light under it. The brightness is one for the whole country: ground that throws back a quarter of the light or more is white. Packed as WebP with a small loss. Cut into cells."
+  },
+  "caution": {
+   "bg": "Как изглежда земята от сателит: за всяко място е взета средната по големина стойност от преминаванията през 2021\u00a0г., в квадрати със страна 10 метра. Не е снимка от един ден: нива, която е зелена през пролетта и гола през есента, има цвят между двете. Не е ортофотокарта и по нея не може да се измерва; един имот е само няколко пиксела. Служи за ориентиране.",
+   "en": "What the ground looks like from a satellite: for each place the middle value of the passes over it in 2021, in squares of 10 metres. It is no photograph of one day: a field that was green in spring and bare in autumn has a colour between the two. It is no orthophoto, and nothing can be measured on it; a parcel is a few pixels. It serves to find one's way."
+  }
+ }
+]
