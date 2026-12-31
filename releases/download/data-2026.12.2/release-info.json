@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "datasetVersion": "2026.12.2",
+ "generatedAt": "2026-12-31T18:52:30Z",
+ "distribution": "public",
+ "generator": {
+  "name": "bg-geospatial-data",
+  "version": "0.4.0"
+ },
+ "manifest": {
+  "file": "manifest.json",
+  "sizeBytes": 6468968,
+  "sha256": "131b574f97152785273ca29dde04b38b9f75f82c453a9f9621eaaa7c41842f5d",
+  "packed": {
+   "file": "manifest.json.gz",
+   "sizeBytes": 1002808,
+   "sha256": "00374a3b309527c87944ccc648a9d4e75ceb543e03658d970c090ee40fda2b8f"
+  }
+ },
+ "signature": {
+  "file": "manifest.json.sig",
+  "algorithm": "ECDSA-P256-SHA256",
+  "encoding": "base64-der",
+  "keyId": "a80320ed65dc0e0bd916c7f7afd288c43d8bb93f7ad5bdfa398e5ba7b44308bc"
+ },
+ "documents": [
+  {
+   "file": "DATA_SOURCES.md",
+   "sizeBytes": 22021,
+   "sha256": "cb72a4d14fd10ce939fa42a1d521b83f3abe797477c966567e2c63a33d990e54"
+  },
+  {
+   "file": "DATA_LICENCES.md",
+   "sizeBytes": 2806,
+   "sha256": "2a05df8a188c4ff9d030f55e24c672f5411cc05aa905e4fdd4afdd3beefc6acf"
+  },
+  {
+   "file": "ATTRIBUTION.md",
+   "sizeBytes": 6756,
+   "sha256": "1897803f4b7a804789348316f04df571c11312a625e64d7c496af7411e06d0f4"
+  }
+ ],
+ "releases": [
+  {
+   "tag": "basemap-2026.12.1",
+   "assets": 149,
+   "sizeBytes": 238189568
+  },
+  {
+   "tag": "cadastre-z8-143-93-2026.12.2",
+   "assets": 7,
+   "sizeBytes": 8989500
+  },
+  {
+   "tag": "cadastre-z8-143-94-2026.12.2",
+   "assets": 9,
+   "sizeBytes": 7126065
+  },
+  {
+   "tag": "cadastre-z8-144-92-2026.12.2",
+   "assets": 6,
+   "sizeBytes": 6930653
+  },
+  {
+   "tag": "cadastre-z8-144-93-2026.12.2",
+   "assets": 221,
+   "sizeBytes": 317704847
+  },
+  {
+   "tag": "cadastre-z8-144-94-2026.12.2",
+   "assets": 422,
+   "sizeBytes": 646233992
+  },
+  {
+   "tag": "cadastre-z8-144-95-2026.12.2",
+   "assets": 146,
+   "sizeBytes": 168901715
+  },
+  {
+   "tag": "cadastre-z8-145-93-2026.12.2",
+   "assets": 212,
+   "sizeBytes": 271916044
+  },
+  {
+   "tag": "cadastre-z8-145-94-2026.12.2",
+   "assets": 388,
+   "sizeBytes": 539389301
+  },
+  {
+   "tag": "cadastre-z8-145-95-2026.12.2",
+   "assets": 149,
+   "sizeBytes": 226979193
+  },
+  {
+   "tag": "cadastre-z8-146-93-2026.12.2",
+   "assets": 226,
+   "sizeBytes": 288609926
+  },
+  {
+   "tag": "cadastre-z8-146-94-2026.12.2",
+   "assets": 344,
+   "sizeBytes": 434451191
+  },
+  {
+   "tag": "cadastre-z8-146-95-2026.12.2",
+   "assets": 135,
+   "sizeBytes": 206706556
+  },
+  {
+   "tag": "cadastre-z8-147-92-2026.12.2",
+   "assets": 9,
+   "sizeBytes": 11690080
+  },
+  {
+   "tag": "cadastre-z8-147-93-2026.12.2",
+   "assets": 279,
+   "sizeBytes": 316863719
+  },
+  {
+   "tag": "cadastre-z8-147-94-2026.12.2",
+   "assets": 202,
+   "sizeBytes": 273158469
+  },
+  {
+   "tag": "cadastre-z8-147-95-2026.12.2",
+   "assets": 10,
+   "sizeBytes": 4574103
+  },
+  {
+   "tag": "cadastre-z8-148-93-2026.12.2",
+   "assets": 22,
+   "sizeBytes": 26959412
+  },
+  {
+   "tag": "context-2026.12.1",
+   "assets": 224,
+   "sizeBytes": 662712541
+  },
+  {
+   "tag": "imagery-2026.12.1",
+   "assets": 136,
+   "sizeBytes": 622508032
+  },
+  {
+   "tag": "terrain-2026.12.1",
+   "assets": 70,
+   "sizeBytes": 655284224
+  }
+ ],
+ "totals": {
+  "packages": 3366,
+  "sizeBytes": 5935879131,
+  "uncompressedSizeBytes": 19877017600
+ }
+}

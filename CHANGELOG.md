@@ -5,6 +5,27 @@ were retrieved again and how current each of them is, the packages that are new 
 reader of an earlier release has to do. Packages that did not change keep their version, their file and
 their address, and are not listed.
 
+## data-2026.12.2, 2026-12-31
+
+The cadastral map is new: the parcels of the whole country, the buildings, and the units in them. Its publisher has not
+confirmed that it may be passed on. Why it is here all the same, and that it is removed when they ask, is in `README.md`.
+
+Its 2,787 packages have 3,757,184,766 bytes to download. The 579 packages of the release before have not changed.
+
+| Layer | Packages | Bytes |
+|---|---|---|
+| Parcels (`parcels`) | 985 | 2,840,522,551 |
+| Buildings (`buildings`) | 977 | 508,270,678 |
+| Units in buildings (`units`) | 825 | 408,391,537 |
+
+They are made from this source:
+
+| Source | Current to | Retrieved |
+|---|---|---|
+| Cadastral map and cadastral registers: open data of the KAIS portal (`kais-cadastre`) | 2026-12-28 | 2026-12-29 |
+
+No reader of the earlier release has to do anything: its packages keep their addresses.
+
 ## data-2026.12.1, 2026-12-30
 
 The first release. All of its 579 packages are new, 2,178,694,365 bytes to download:
