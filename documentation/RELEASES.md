@@ -22,7 +22,8 @@ There are two kinds of release:
   head release is the repository's latest release.
 - **Package releases**, named in the manifest. A package that is new in a version is in a release of that
   version; a package that did not change stays in the release it was first published in. Old releases are
-  never removed or changed, so a manifest of any version can still be followed.
+  never changed, and are removed only where something is [withdrawn](#what-is-withdrawn), so a manifest of any
+  version can still be followed.
 
 ## From an address to a file that can be trusted
 
@@ -42,6 +43,24 @@ it has one.
 any application. The public key is `keys/manifest-signing-key.pub`. A reader takes it once, before it reads any
 release, and keeps it: an application has it built in. No reader takes a key from a release, or fetches it anew
 together with one, because whoever could change a release here could change that file as well.
+
+## What is withdrawn
+
+Data can be taken back, because its publisher asks for that or an authority does. Then a new version is published
+whose manifest has `withdrawn`: which layers, since when, and why, in Bulgarian and in English. No package of it is of
+such a layer. The releases that hold their packages are deleted, and so are the head releases that list them: whoever
+follows a manifest of an earlier version finds that those addresses answer with 404.
+
+What was downloaded nobody can take back, so everybody who keeps packages, on a phone or on a server, is asked to do
+three things:
+
+- to look for a newer manifest once a day where there is a network. The redirect of `latest/download/manifest.json`
+  names the newest version, so it takes one short request to learn that there is none;
+- to delete every package of a layer that is withdrawn, of whatever version;
+- to show the reason to the people who used it.
+
+What people drew and measured themselves is theirs, and stays. A layer that is given out again is no longer in
+`withdrawn`, and its packages are all of a later version.
 
 ## Checking a release
 
@@ -123,5 +142,7 @@ the manifests alone.
 ## What a release never does
 
 - It never changes a file that was published. A correction is a new version.
-- It never removes a release.
-- It never holds data of a source whose right of redistribution is not verified.
+- It never takes the place of another. A release is removed only where something in it is
+  [withdrawn](#what-is-withdrawn).
+- It never holds data of a source whose redistribution the catalogue calls `unverified` or `prohibited`, nor anything
+  of who owns what.

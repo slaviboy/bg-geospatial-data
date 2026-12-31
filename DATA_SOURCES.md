@@ -6,7 +6,27 @@ by the DATA_SOURCES.md of that release.
 
 Where redistribution or commercial use is `verified`, the publisher's own terms allow it, in the words that are
 quoted below the table.
-**No release holds anything of a source whose right of redistribution is not verified.**
+Where redistribution is `unconfirmed`, the publisher gives the data to everybody and names no terms for it, and has
+not said that it may be passed on. It is here on the word of whoever publishes these releases, for the reasons under
+its table, and is taken out when the publisher asks for that: the README of the repository says how.
+Where commercial use is `unverified`, nothing that the publisher says allows it.
+**No release holds anything of a source with any other word on its redistribution than these.**
+
+## Cadastral map and cadastral registers: open data of the KAIS portal (`kais-cadastre`)
+
+| | |
+|---|---|
+| Publisher | Agency for Geodesy, Cartography and Cadastre (Агенция по геодезия, картография и кадастър) |
+| Address | https://kais.cadastre.bg/bg/OpenData |
+| Licence | No licence stated by the publisher |
+| Redistribution | unconfirmed |
+| Commercial use | unverified |
+| Share-alike | no |
+| Credit | © Агенция по геодезия, картография и кадастър (required) |
+| In the corner of a map, with the whole credit one touch away | © АГКК |
+| Data made from it | Cadastral map / Кадастрална карта (`cadastre`) |
+
+The agency gives these files to everybody, without an account, on its page of open data. That page names no licence, no conditions and no form of attribution, and its footer reserves all rights; the line above only names the publisher. Read on 2026-12-30: Article 57(3) of the Cadastre and Property Register Act, in force since 9 February 2026, wants the agency's consent for every use of its data that no law provides for. Commission Implementing Regulation (EU) 2023/138 names buildings and cadastral parcels, and not the units in buildings, among the data that public bodies give out under CC BY 4.0 or a licence that asks for no more, and the Access to Public Information Act has such data given out for re-use free of charge. Which of them decides is for the agency to say, and it has not been heard on that. The owner of these releases, who earns nothing with them, decided on 2026-12-31 to give out packages built from these files all the same, so that the people who use the application get them quickly and put no load on the agency's servers. They are taken out when the agency or another authority asks for that; the README of the repository says where to write. The agency has not reviewed or confirmed them, and none of them is an official document.
 
 ## OpenStreetMap: the extract of Bulgaria (`osm`)
 

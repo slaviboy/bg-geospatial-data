@@ -54,8 +54,9 @@ decides beforehand how much it takes of whatever is sent in its place, packed or
 | `coordinateSystems` | every coordinate system the release uses, and for what |
 | `sources` | every source of the release with its own terms: licence, redistribution, commercial use, share-alike, credit (`attribution`), up to when its data is current (`updatedAt`), when it was retrieved (`retrievedAt`). A credit that is too long for the corner of a map has the words of it that stand there as well (`shortAttribution`) |
 | `layers` | the layers a user can choose between, in the order they are offered, with titles in Bulgarian and English |
+| `withdrawn` | layers that earlier releases had and that are given out no longer: which, since when, and why ([RELEASES.md](RELEASES.md#what-is-withdrawn)). Not there where nothing was withdrawn |
 | `packages` | every package: see `schema/package.schema.json` and [OFFLINE_PACKAGES.md](OFFLINE_PACKAGES.md) |
-| `settlements` | an index by the codes of settlements, for data that goes by them. Empty in a release that has no such data |
+| `settlements` | an index by the codes of settlements, for data that goes by them: for each code the settlement's name, municipality and district, the real extent of its records and the packages that hold them, and in `regions` which of its numbered regions each of these packages has. Empty in a release that has no such data |
 
 A package's entry gives its `id`, `type`, `layers`, the `version` in which its file last changed, `format`
 and `compression`, the `release` and `file` it is downloaded as, its size and SHA-256 as downloaded and as
@@ -68,6 +69,60 @@ Where a source says how uncertain its numbers are, its layer comes in three pack
 its estimate and two with the ends of the range in which it expects the true value. `statistic` says which of
 them a package is: `mean`, `p05` or `p95`. A map draws the estimate. Two packages that hold the same tiles of
 the same layer always differ in it, so a reader never has to choose between two files that seem to be the same.
+
+## Cadastre packages
+
+A GeoPackage, compressed with gzip for the download; the reader unpacks it and keeps the GeoPackage. One
+file holds one layer of one cell.
+
+| Table | Content |
+|---|---|
+| `parcels`, `buildings` or `units` | the layer. `fid` is the record's number in this file; `geom` is its shape, a multipolygon in EPSG:7801 with the corners exactly as the source published them, in their order. A record whose source has no shape has none here |
+| `issues` | what the validation of the import recorded about a record of this file: `feature` (the record's `fid`), `code`, `detail` (JSON) |
+| `settlements` | the settlements whose records are in the file: `ekatte`, `name`, `municipality`, `district` |
+| `package_info` | `key` and `value`: `format` (`1`), `id`, `layer`, `cell` (`z/x/y`), `crs`, `records` |
+
+The layer has every attribute the source gives it, under the source's own name, as a fixed list of columns
+that is the same in every file. `AREA`, `PERIM` and `apparea` are real numbers; `appcount`, `cadapp`,
+`cadbuild`, `cadimm`, `cadreg` and `flrcount` are whole numbers; everything else is text. `cadnum` is the
+cadastral identifier.
+
+- parcels: `AREA`, `cadimm`, `cadnum`, `cadreg`, `cattype`, `ekatte`, `ekattefn`, `immaddr`, `oldident`,
+  `parcel`, `PERIM`, `place`, `propcode`, `proptype`, `purpcode`, `purptype`, `quarname`, `quarter`,
+  `regname`, `strename`, `strnum`, `usecode`, `usetype`, `validate`
+- buildings: `appcount`, `AREA`, `cadbuild`, `cadimm`, `cadnum`, `cadreg`, `ekatte`, `ekattefn`, `flrcount`,
+  `funccode`, `functype`, `immaddr`, `oldident`, `PERIM`, `propcode`, `proptype`, `quarname`, `regname`,
+  `strename`, `strnum`, `validate`
+- units: `addrflr`, `adjpart`, `apparea`, `appcode`, `appnum`, `apptype`, `AREA`, `blocknum`, `cadapp`,
+  `cadbuild`, `cadimm`, `cadnum`, `cadreg`, `ekatte`, `ekattefn`, `entrance`, `flrcount`, `flrnum`,
+  `immaddr`, `PERIM`, `propcode`, `proptype`, `quarname`, `regname`, `strename`, `strnum`, `validate`
+
+The layer has a spatial index (the GeoPackage R-tree) and an index on `cadnum`.
+
+Nothing is repaired: a shape is what the source published. What is wrong or merely notable about a record
+is a row in `issues`, never a change to the record. Nothing of who owns what is in any package: the source's
+registers of ownership are not part of this data.
+
+**What could name a person is left out.** Some columns hold what somebody typed when the register was made, and now
+and then that is the name of an owner. So a text is here if each of its words stands in a list of words that are
+nobody's name, and if it has no number of ten digits, also none with a gap after the sixth. Letters that stand one by
+one are taken for a word. Otherwise the column is empty, and `issues` has a row with the code `attribute.withheld`
+that names the column. That holds for every column of text but `cadnum`. So a text can be missing that names nobody,
+for a rare word or a slip. Remarks that something was paid or not are left out as well.
+
+The names of places are too many to be read: `ekattefn`, `regname`, `quarname`, `strename` and `place`. One that has a
+word in it that is in no list is here if at least five records of the settlement have it, those of all three layers
+together. Streets and quarters are here in any case if they say that they are one ("ул.", "бул.", "кв."), whoever they
+are called after. A name in `place`, which says what the land is called, is left out if it has the form of a person's.
+A street or a quarter that does not say what it is, and has that form or two such words side by side, could be a
+person's too, and so could a given name beside such a word in `place`. They are here if fifty records of the settlement
+have them. A street is here with fewer as well if the settlement or fifteen others have it with "ул.".
+
+`immaddr`, the address, is put together out of other columns. Where something in it was left out there, or stands
+nowhere else and has such a word, the address goes without that part, and `issues` names it as well.
+
+The same records give the same file, byte for byte: nothing in it depends on when it was built. That holds for the
+records of its settlements in other files as well, for a name of a place counts by them.
 
 ## Tile packages
 

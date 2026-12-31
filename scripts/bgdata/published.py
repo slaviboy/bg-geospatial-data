@@ -371,6 +371,21 @@ def _left_of(settlement: dict, here: set[str]) -> dict:
     return {**settlement, **{name: [settlement[name][place] for place in stays] for name in told}}
 
 
+def only(manifest: dict, packages: list[dict]) -> dict:
+    """The manifest with these of its packages. Sources, layers and settlements that none of them refers to are left out."""
+    here = {package["id"] for package in packages}
+    sources = {source for package in packages for source in package["sourceIds"]}
+    layers = {layer for package in packages for layer in package["layers"]}
+    settlements = [_left_of(settlement, here) for settlement in manifest["settlements"]]
+    return {
+        **manifest,
+        "sources": [source for source in manifest["sources"] if source["id"] in sources],
+        "layers": [layer for layer in manifest["layers"] if layer["id"] in layers],
+        "packages": packages,
+        "settlements": [settlement for settlement in settlements if settlement["packages"]],
+    }
+
+
 def held(manifest: dict, folder: Folder) -> tuple[dict, list[str]]:
     """The manifest of the packages a folder holds, out of a manifest that lists more, and what stands in its way.
 
@@ -394,13 +409,4 @@ def held(manifest: dict, folder: Folder) -> tuple[dict, list[str]]:
         problems += [f"{package['id']} needs {needed}, which is not here" for needed in package["dependencies"] if needed not in here]
     if not kept:
         problems.append("none of the manifest's packages is here")
-    sources = {source for package in kept for source in package["sourceIds"]}
-    layers = {layer for package in kept for layer in package["layers"]}
-    settlements = [_left_of(settlement, here) for settlement in manifest["settlements"]]
-    return {
-        **manifest,
-        "sources": [source for source in manifest["sources"] if source["id"] in sources],
-        "layers": [layer for layer in manifest["layers"] if layer["id"] in layers],
-        "packages": kept,
-        "settlements": [settlement for settlement in settlements if settlement["packages"]],
-    }, problems
+    return only(manifest, kept), problems

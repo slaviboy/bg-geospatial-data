@@ -1,4 +1,7 @@
 [
+ {"id": "parcels", "type": "cadastre", "title": {"bg": "Поземлени имоти", "en": "Parcels"}},
+ {"id": "buildings", "type": "cadastre", "title": {"bg": "Сгради", "en": "Buildings"}},
+ {"id": "units", "type": "cadastre", "title": {"bg": "Самостоятелни обекти", "en": "Units in buildings"}},
  {"id": "basemap", "type": "basemap", "title": {"bg": "Основна карта", "en": "Base map"}},
  {"id": "elevation", "type": "terrain", "title": {"bg": "Релеф", "en": "Terrain"}},
  {"id": "land-cover", "type": "context", "title": {"bg": "Земно покритие от сателит, 2021\u00a0г.", "en": "Land cover from satellite, 2021"}},

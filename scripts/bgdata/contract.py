@@ -160,6 +160,23 @@ def _ascending(regions: str) -> bool:
     return all(one < other for one, other in zip(numbers, numbers[1:]))
 
 
+def refusal(source: dict, distribution: str) -> str | None:
+    """Why data of this source cannot be part of such a release, if it cannot."""
+    right = source["redistribution"]
+    if right == "prohibited":
+        return f"source {source['id']} may not be redistributed and cannot be part of any release"
+    if distribution != "public":
+        return None
+    if right not in documents.GIVEN_OUT:
+        return f"source {source['id']} has no verified right of redistribution and cannot be part of a public release"
+    if right == documents.UNCONFIRMED and not source.get("notes", "").strip():
+        return (
+            f"source {source['id']}: its publisher has not confirmed that it may be passed on, "
+            "and its notes do not say why it is given out"
+        )
+    return None
+
+
 def manifest_problems(manifest: Any) -> list[str]:
     """Everything wrong with a manifest. An empty list means that a reader may be given it."""
     problems = schema_problems(manifest, "manifest")
@@ -170,9 +187,11 @@ def manifest_problems(manifest: Any) -> list[str]:
     systems = {system["code"] for system in manifest["coordinateSystems"]}
     layers = {layer["id"]: layer for layer in manifest["layers"]}
     packages = {package["id"]: package for package in manifest["packages"]}
+    withdrawn = {layer["id"]: one["since"] for one in manifest.get("withdrawn", []) for layer in one["layers"]}
     for what, values in (
         ("source", [source["id"] for source in manifest["sources"]]),
         ("layer", [layer["id"] for layer in manifest["layers"]]),
+        ("withdrawn layer", [layer["id"] for one in manifest.get("withdrawn", []) for layer in one["layers"]]),
         ("coordinate system", [system["code"] for system in manifest["coordinateSystems"]]),
         ("package", [package["id"] for package in manifest["packages"]]),
         ("settlement", [settlement["ekatte"] for settlement in manifest["settlements"]]),
@@ -181,14 +200,18 @@ def manifest_problems(manifest: Any) -> list[str]:
         problems += [f"{what} {value} occurs more than once" for value in _repeated(values)]
 
     for source in manifest["sources"]:
-        if source["redistribution"] == "prohibited":
-            problems.append(f"source {source['id']} may not be redistributed and cannot be part of any release")
-        elif manifest["distribution"] == "public" and source["redistribution"] != "verified":
-            problems.append(
-                f"source {source['id']} has no verified right of redistribution and cannot be part of a public release",
-            )
+        refused = refusal(source, manifest["distribution"])
+        if refused is not None:
+            problems.append(refused)
         elif manifest["distribution"] == "public" and source["retrievedAt"] is None:
             problems.append(f"source {source['id']}: a public release says of every source when it was retrieved")
+
+    # Whoever reads this deletes what is withdrawn. A release that has it all the same would have it fetched again.
+    problems += [f"layer {layer} is withdrawn, and is in the release" for layer in withdrawn if layer in layers]
+    problems += [
+        f"layer {layer} is withdrawn since {since}, and the release is of {manifest['generatedAt']}"
+        for layer, since in withdrawn.items() if since > manifest["generatedAt"]
+    ]
 
     for package in manifest["packages"]:
         name = f"package {package['id']}"

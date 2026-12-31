@@ -9,6 +9,24 @@ licences, CC BY 4.0 among them, want that said along with the credit.
 
 The credits a release owes are in its own ATTRIBUTION.md and, package by package, in its manifest.
 
+## Parcels / Поземлени имоти (`parcels`)
+
+- © Агенция по геодезия, картография и кадастър
+  - Leads to https://kais.cadastre.bg/bg/OpenData
+  - Licence: No licence stated by the publisher
+
+## Buildings / Сгради (`buildings`)
+
+- © Агенция по геодезия, картография и кадастър
+  - Leads to https://kais.cadastre.bg/bg/OpenData
+  - Licence: No licence stated by the publisher
+
+## Units in buildings / Самостоятелни обекти (`units`)
+
+- © Агенция по геодезия, картография и кадастър
+  - Leads to https://kais.cadastre.bg/bg/OpenData
+  - Licence: No licence stated by the publisher
+
 ## Base map / Основна карта (`basemap`)
 
 - © OpenStreetMap contributors

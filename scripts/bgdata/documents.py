@@ -16,6 +16,9 @@ from __future__ import annotations
 
 SOURCES, LICENCES, ATTRIBUTION = "DATA_SOURCES.md", "DATA_LICENCES.md", "ATTRIBUTION.md"
 NAMES = (SOURCES, LICENCES, ATTRIBUTION)
+# With what said of its right of redistribution a source may be in what is published. Every other word keeps it out.
+VERIFIED, UNCONFIRMED = "verified", "unconfirmed"
+GIVEN_OUT = (VERIFIED, UNCONFIRMED)
 
 _OWED = (
     "Whoever shows this data or passes it on owes these credits where the data is shown, and passes on with it the",
@@ -30,6 +33,12 @@ _VERIFIED = (
     "Where redistribution or commercial use is `verified`, the publisher's own terms allow it, in the words that are",
     "quoted below the table.",
 )
+_UNCONFIRMED = (
+    "Where redistribution is `unconfirmed`, the publisher gives the data to everybody and names no terms for it, and has",
+    "not said that it may be passed on. It is here on the word of whoever publishes these releases, for the reasons under",
+    "its table, and is taken out when the publisher asks for that: the README of the repository says how.",
+)
+_NOT_FOR_MONEY = ("Where commercial use is `unverified`, nothing that the publisher says allows it.",)
 
 
 def _cell(text: str) -> str:
@@ -67,6 +76,27 @@ def _section(source: dict, more: list[tuple[str, str]]) -> list[str]:
     lines = [f"## {_named(source)}", "", "| | |", "|---|---|"]
     lines += [f"| {name} | {_cell(value)} |" for name, value in rows]
     return [*lines, "", *([source["notes"], ""] if source.get("notes") else [])]
+
+
+def _words(sources: list[dict]) -> list[str]:
+    """What the words in the tables of these sources mean. A word that none of them has is not explained."""
+    return [
+        *_VERIFIED,
+        *(_UNCONFIRMED if any(source["redistribution"] == UNCONFIRMED for source in sources) else ()),
+        *(_NOT_FOR_MONEY if any(source["commercialUse"] == "unverified" for source in sources) else ()),
+    ]
+
+
+def _withdrawn(manifest: dict) -> list[str]:
+    """What a release says to be given out no longer, a paragraph for each time that something was withdrawn."""
+    lines = []
+    for one in manifest.get("withdrawn", []):
+        lines += [
+            f"**{', '.join(map(_titled, one['layers']))}: given out no longer since {one['since']}.** "
+            f"{one['reason']['en']} / {one['reason']['bg']} Whoever holds packages of it is asked to delete them.",
+            "",
+        ]
+    return lines
 
 
 def _licences(sources: list[dict], carried: str, carrying) -> list[str]:
@@ -127,7 +157,7 @@ def write(manifest: dict) -> dict[str, bytes]:
     version, sources = manifest["datasetVersion"], manifest["sources"]
     warning = []
     if manifest["distribution"] != "public":
-        unverified = [source["id"] for source in sources if source["redistribution"] != "verified"]
+        unverified = [source["id"] for source in sources if source["redistribution"] not in GIVEN_OUT]
         warning = [
             "**This release must not be published.**"
             + (f" It holds data whose right of redistribution is not verified: {', '.join(unverified)}." if unverified else ""),
@@ -139,9 +169,10 @@ def write(manifest: dict) -> dict[str, bytes]:
         f"Written from the release's manifest of {manifest['generatedAt']}. Every source has its own terms: nothing said",
         "of one source here applies to another.",
         "",
-        *_VERIFIED,
+        *_words(sources),
         "",
         *warning,
+        *_withdrawn(manifest),
     ]
     for source in sources:
         described += _section(source, [
@@ -176,8 +207,8 @@ def write_for_catalogue(sources: list[dict], layers: list[dict], datasets: list[
         "one source here applies to another. What a release holds of each source, and how current it is there, is said",
         "by the DATA_SOURCES.md of that release.",
         "",
-        *_VERIFIED,
-        "**No release holds anything of a source whose right of redistribution is not verified.**",
+        *_words(sources),
+        "**No release holds anything of a source with any other word on its redistribution than these.**",
         "",
     ]
     for source in sources:

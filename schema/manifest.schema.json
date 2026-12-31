@@ -18,7 +18,7 @@
     "generatedAt": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/timestamp"},
     "country": {"const": "BG"},
     "distribution": {
-      "description": "\"public\": published, and every source is cleared for redistribution. \"local\": not published.",
+      "description": "\"public\": published, and no source of it is `unverified` or `prohibited` for redistribution. \"local\": not published.",
       "enum": ["local", "public"]
     },
     "grid": {
@@ -51,19 +51,20 @@
       "description": "The layers a user can choose between, in the order they are offered.",
       "type": "array",
       "minItems": 1,
+      "items": {"$ref": "#/$defs/layer"}
+    },
+    "withdrawn": {
+      "description": "Layers that earlier releases had and that are given out no longer. Whoever holds packages of them is asked to delete those, of whatever version, and to tell the people who used them why. No package here is of such a layer. Absent where nothing is withdrawn.",
+      "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "type", "title"],
+        "required": ["layers", "since", "reason"],
         "properties": {
-          "id": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/identifier"},
-          "type": {"enum": ["cadastre", "basemap", "terrain", "imagery", "context"]},
-          "title": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["bg", "en"],
-            "properties": {"bg": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}
-          }
+          "layers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/layer"}},
+          "since": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/timestamp"},
+          "reason": {"$ref": "#/$defs/inBothLanguages"}
         }
       }
     },
@@ -101,6 +102,22 @@
     }
   },
   "$defs": {
+    "inBothLanguages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bg", "en"],
+      "properties": {"bg": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "title"],
+      "properties": {
+        "id": {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/identifier"},
+        "type": {"enum": ["cadastre", "basemap", "terrain", "imagery", "context"]},
+        "title": {"$ref": "#/$defs/inBothLanguages"}
+      }
+    },
     "source": {
       "description": "One source of data with its own terms. No licence covers more than one entry.",
       "type": "object",
@@ -131,7 +148,10 @@
           "maxLength": 36
         },
         "attributionRequired": {"type": "boolean"},
-        "redistribution": {"enum": ["verified", "unverified", "prohibited"]},
+        "redistribution": {
+          "description": "Whether the data may be passed on. \"verified\": the publisher's own terms allow it. \"unconfirmed\": the publisher gives it to everybody, names no terms and has confirmed nothing; it is given out on the word of whoever publishes the release, for the reasons in `notes`, and is taken out when the publisher asks. \"unverified\" and \"prohibited\": in no public release.",
+          "enum": ["verified", "unconfirmed", "unverified", "prohibited"]
+        },
         "commercialUse": {"enum": ["verified", "unverified", "prohibited"]},
         "shareAlike": {"type": "boolean"},
         "publishedAt": {"oneOf": [{"type": "null"}, {"$ref": "urn:bg-geospatial-data:schema:1:package#/$defs/timestamp"}]},

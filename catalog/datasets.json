@@ -1,5 +1,17 @@
 [
  {
+  "id": "cadastre",
+  "type": "cadastre",
+  "title": {"bg": "Кадастрална карта", "en": "Cadastral map"},
+  "layers": ["parcels", "buildings", "units"],
+  "sourceIds": ["kais-cadastre"],
+  "format": "gpkg",
+  "compression": "gzip",
+  "coordinateSystem": "EPSG:7801",
+  "cells": {"zoom": {"min": 10, "max": 14}, "mostRecords": 50000},
+  "bands": []
+ },
+ {
   "id": "basemap",
   "type": "basemap",
   "title": {"bg": "Основна карта", "en": "Base map"},

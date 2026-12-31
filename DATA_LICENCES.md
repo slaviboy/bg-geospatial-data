@@ -39,6 +39,13 @@ DATA_SOURCES.md.
 - Data that carries it: Terrain / Релеф (`terrain`)
 - Share-alike: no
 
+## No licence stated by the publisher
+
+- Terms: no address is given for them.
+- Sources under it: Cadastral map and cadastral registers: open data of the KAIS portal (`kais-cadastre`)
+- Data that carries it: Cadastral map / Кадастрална карта (`cadastre`)
+- Share-alike: no
+
 ## Open Database License (ODbL) 1.0
 
 - Terms: https://opendatacommons.org/licenses/odbl/1-0/

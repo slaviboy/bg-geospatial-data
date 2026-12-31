@@ -9,9 +9,26 @@ Packages are cut on the tile pyramid of web maps ([COORDINATES.md](COORDINATES.m
 cell, named in its id, or to no cell when it covers the whole country.
 
 A package's `bounds` in the manifest are the extent of what is in the file: of tiles that are cut into cells, the
-edges of the cell. Always choose by `bounds`; use `cell` only to tell which packages belong together.
+edges of the cell, and of shapes their own. A shape that crosses the edge of a cell is in one file only, and that
+file's bounds reach across the edge, so a rectangle on the other side still finds it. Always choose by `bounds`; use
+`cell` only to tell which packages belong together.
 
 ## The datasets
+
+### Cadastre: `cadastre-<layer>-z<z>-<x>-<y>`
+
+One file for each layer (parcels, buildings, units) of each cell that has records of it, so that each layer
+can be chosen and sized on its own.
+
+- Every record is in exactly one file. A parcel goes to the cell that holds the middle of the rectangle
+  around it. A building goes where its parcel goes, and a unit where the parcel of its building goes, so
+  everything that stands on a parcel is in the cell of that parcel, however the shapes lie. A building or
+  unit whose parcel is not in the data goes by its own place, and a record with no shape goes where most of
+  its settlement is.
+- Cells start at zoom 10. A cell with more than 50,000 records of all three layers together is divided into
+  its four children, and so on down to zoom 14 at most. Where there is little, files are few; where there is
+  much, they stay small.
+- The buildings of a cell need its parcels, and its units need its buildings: `dependencies` says so.
 
 ### Base map: `basemap-overview`, `basemap-z9-<x>-<y>-low`, `basemap-z9-<x>-<y>-high`
 
@@ -70,7 +87,8 @@ wanted:
 
 1. A package is **touched** when its `bounds` and the rectangle have at least a point in common. Edges count.
 2. Packages of one type that have the same `cell` belong together, and so do those of one type that have none. When
-   one of them is touched, all of them are.
+   one of them is touched, all of them are. This is what brings in what belongs to a shape and lies in another file of
+   the same cell, with other bounds.
 3. Of these, take every package of the layers asked for. Of tile packages, take those whose lowest zoom is not
    deeper than the deepest zoom wanted.
 4. Add what those packages need, and what the added ones need, until nothing is added.
